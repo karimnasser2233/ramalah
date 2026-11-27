@@ -3,7 +3,7 @@
 ; location, Start Menu + desktop shortcuts, "launch Ramalah" checkbox,
 ; uninstaller, scheduled-task registration, silent VC++ redist install.
 ;
-; NOTE: this script is authored on Linux and has NOT been compiled here —
+; NOTE: this script is authored on Linux and has NOT been compiled here -
 ; Inno Setup runs on Windows only. It is compiled by build_windows.ps1
 ; (or by the GitHub Actions windows-ci.yml job) on a real Windows machine.
 ; See installer/README.md.
@@ -49,7 +49,7 @@ Name: "scheduled"; Description: "Register scheduled tasks (Morning Brief 06:00, 
 
 [Files]
 ; The frozen Python app + bundled Node + orb UI, produced by
-; PyInstaller (ramalah.spec) and `npm run build` — see build_windows.ps1.
+; PyInstaller (ramalah.spec) and `npm run build` - see build_windows.ps1.
 Source: "..\dist\Ramalah\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "..\updater\config.json"; DestDir: "{app}\updater"; Flags: ignoreversion onlybelowversion
 ; .env, memory.json, history.json, calls/messages.json are NEVER shipped:
@@ -62,7 +62,7 @@ Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: de
 
 [Run]
 ; Visual C++ redistributable, silently, only if the file was placed next
-; to the installer (download it free from Microsoft — see README.md).
+; to the installer (download it free from Microsoft - see README.md).
 Filename: "{tmp}\vc_redist.x64.exe"; Parameters: "/install /quiet /norestart"; StatusMsg: "Installing Visual C++ redistributable..."; Flags: skipifdoesntexist
 ; Register the scheduled tasks the setup script used to create.
 Filename: "schtasks"; Parameters: "/create /tn ""Ramalah Brain Server"" /tr ""\""{app}\brain\zaky-brain.bat\"""" /sc onlogon /delay 0000:30 /f"; Flags: runhidden; Tasks: scheduled
