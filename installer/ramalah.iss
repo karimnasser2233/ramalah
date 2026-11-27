@@ -44,8 +44,8 @@ Name: "arabic"; MessagesFile: "compiler:Languages\Arabic.isl"
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
-Name: "autostart"; Description: "Start Ramalah when Windows starts"; GroupDescription: "Startup"; Flags: checked
-Name: "scheduled"; Description: "Register scheduled tasks (Morning Brief 06:00, Nightly Review 03:00)"; GroupDescription: "Automation"; Flags: checked
+Name: "autostart"; Description: "Start Ramalah when Windows starts"; GroupDescription: "Startup"
+Name: "scheduled"; Description: "Register scheduled tasks (Morning Brief 06:00, Nightly Review 03:00)"; GroupDescription: "Automation"
 
 [Files]
 ; The frozen Python app + bundled Node + orb UI, produced by

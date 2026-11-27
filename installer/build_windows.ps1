@@ -45,6 +45,8 @@ Write-Host "[6/7] Building the installer with Inno Setup (ramalah.iss)..."
 $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
 if (-not (Test-Path $iscc)) { throw "Inno Setup 6 not found at $iscc - install it free from jrsoftware.org first." }
 & $iscc "$Root\installer\ramalah.iss"
+if ($LASTEXITCODE -ne 0) { throw "Inno Setup failed (exit $LASTEXITCODE) - see the ISCC error above." }
+if (-not (Test-Path "$Root\dist\RamalahSetup-*.exe")) { throw "No installer produced in dist\ - ISCC did not write RamalahSetup-*.exe." }
 Write-Host "[6/7] OK - installer in dist\RamalahSetup-*.exe"
 
 Write-Host "[7/7] Smoke test (same probes as windows-ci.yml)..."
