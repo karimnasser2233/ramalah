@@ -52,6 +52,10 @@ jobs:
       - name: Smoke test — orb loads
         shell: powershell
         run: |
+          # Nothing starts the orb by itself: the build step only produces
+          # dist\Ramalah\Ramalah.exe and the .next output. Start the
+          # production Next.js server (port 3000) before polling it.
+          Start-Process -FilePath "npm.cmd" -ArgumentList "start" -WorkingDirectory ".\orb-ui" -WindowStyle Hidden
           $ok = $false
           for ($i = 0; $i -lt 30; $i++) {
             try { $r = Invoke-WebRequest -Uri "http://localhost:3000/" -TimeoutSec 3 -UseBasicParsing; if ($r.StatusCode -eq 200) { $ok = $true; break } } catch { Start-Sleep -Seconds 2 }
@@ -64,7 +68,7 @@ jobs:
           .\.venv\Scripts\python.exe -c "import sys; sys.path.insert(0, 'brain'); from doctor import run_doctor; r = run_doctor(); print(r); assert r.get('ok'), 'doctor not green'"
 
       - name: Upload installer artifact
-        if: github.event_name == 'release'
+        if: github.event_name == 'release' || github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@v4
         with:
           name: RamalahSetup-windows
