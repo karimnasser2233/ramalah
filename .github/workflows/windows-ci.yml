@@ -69,7 +69,12 @@ jobs:
           # defaults to cp1252, which crashes print() with UnicodeEncodeError.
           PYTHONIOENCODING: utf-8
         run: |
-          .\.venv\Scripts\python.exe -c "import sys; sys.path.insert(0, 'brain'); from doctor import run_doctor; r = run_doctor(); print(r); assert r.get('ok'), 'doctor not green'"
+          # The doctor's overall ok flag demands a fully configured LAPTOP
+          # (voice loop + watcher running, Telegram token, API keys,
+          # scheduled tasks, vault, nightly cycle) — none of which exist on
+          # a fresh CI runner, by design. The CI gate is only the two
+          # build-relevant checks: brain answers and orb loads.
+          .\.venv\Scripts\python.exe -c "import sys; sys.path.insert(0, 'brain'); from doctor import run_doctor; r = run_doctor(); print(r); by = {c['name_ar']: c['status'] for c in r['checks']}; assert by.get('المخ (brain server)') == 'green', 'brain not green'; assert by.get('الواجهة (orb)') == 'green', 'orb not green'"
 
       - name: Upload installer artifact
         if: github.event_name == 'release' || github.event_name == 'workflow_dispatch'
