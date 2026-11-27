@@ -1,0 +1,28 @@
+{
+  "name": "human_type",
+  "description_ar": "كتابة بإيقاع بشري متغير، مع تصحيح أخطاء نادر — أبداً لكلمات السر والأكواد والروابط.",
+  "description_en": "Type with variable human rhythm; rare typo correction — never for passwords, codes or URLs.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "text": {
+        "type": "string",
+        "description": "Text to type."
+      },
+      "human_mode": {
+        "type": "boolean",
+        "description": "Variable rhythm (default true)."
+      },
+      "safe_text": {
+        "type": "boolean",
+        "description": "False for passwords/codes/URLs: no typo ever (default true)."
+      },
+      "dry_run": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "text"
+    ]
+  }
+}

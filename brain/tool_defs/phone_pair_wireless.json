@@ -1,0 +1,35 @@
+{
+  "name": "phone_pair_wireless",
+  "description_ar": "إقران لاسلكي للموبايل عبر ADB بكود الإقران 6 أرقام (معالج خطأ protocol fault).",
+  "description_en": "Wireless ADB pairing with the phone's 6-digit pairing code (handles the protocol-fault failure).",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "host": {
+        "type": "string",
+        "description": "Phone IP, e.g. 192.168.1.5."
+      },
+      "pairing_port": {
+        "type": "integer",
+        "description": "Pairing port from the phone's pairing-code screen."
+      },
+      "code": {
+        "type": "string",
+        "description": "6-digit pairing code from the phone."
+      },
+      "connect_port": {
+        "type": "integer",
+        "description": "Connect port from the Wireless debugging screen."
+      },
+      "guide": {
+        "type": "boolean",
+        "description": "Return the step-by-step guide instead of pairing."
+      }
+    },
+    "required": [
+      "host",
+      "pairing_port",
+      "code"
+    ]
+  }
+}

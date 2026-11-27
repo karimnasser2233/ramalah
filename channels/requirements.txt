@@ -1,0 +1,21 @@
+discord.py>=2.3
+slack-bolt>=1.18
+slack-sdk>=3.27
+
+# --- v3 optional deps (each channel guards its import; nothing here
+# --- is required for Zaky to start — install only what Karim uses).
+# Gmail + Calendar (channels/gmail.py, channels/calendar.py):
+google-api-python-client>=2.100
+google-auth-oauthlib>=1.2
+google-auth-httplib2>=0.2
+# Office tools (brain/office_tools.py):
+openpyxl>=3.1
+xlsxwriter>=3.1
+python-docx>=1.1
+pypdf>=4.0
+reportlab>=4.0
+Pillow>=10.0
+# Image background removal (brain/office_tools.py edit_image):
+rembg>=2.0
+# Voice notes (channels/whatsapp.py):
+faster-whisper>=1.0

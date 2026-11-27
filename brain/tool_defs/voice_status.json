@@ -1,0 +1,1 @@
+{"description_ar":"حالة الصوت الحالية: كتم، ساعات الهدوء، كلمة التنبيه، المحرك الصوتي، تسجيل بصمة الصوت والاستنساخ.","description_en":"Current voice state: muted, quiet hours, wake word, voice engine, speaker enrolment and clone status.","name":"voice_status","parameters":{"properties":{},"required":[],"type":"object"}}

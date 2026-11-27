@@ -1,0 +1,72 @@
+# Ramalah free Windows CI (#156) — the direct answer to the v2 installer
+# failing twice on Karim's laptop: every release (and every PR) builds
+# the installer on a REAL windows-latest runner and runs the smoke test.
+# The release FAILS if the smoke test fails — a bad installer never ships.
+# Free for public repos (GitHub Actions free tier).
+# Repo: karimnasser2233/ramalah (renamed from zaky, v4).
+# the workflow itself needs no secrets and no payment card.
+
+name: Windows CI
+
+on:
+  release:
+    types: [published]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Set up Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Inno Setup 6
+        run: choco install innosetup --no-progress -y
+
+      - name: Build the installer
+        shell: powershell
+        run: .\installer\build_windows.ps1
+
+      - name: Smoke test — brain answers
+        shell: powershell
+        run: |
+          Start-Process -FilePath ".\brain\zaky-brain.bat" -WindowStyle Hidden
+          $ok = $false
+          for ($i = 0; $i -lt 30; $i++) {
+            try { $r = Invoke-WebRequest -Uri "http://127.0.0.1:8000/" -TimeoutSec 3 -UseBasicParsing; if ($r.StatusCode -eq 200) { $ok = $true; break } } catch { Start-Sleep -Seconds 2 }
+          }
+          if (-not $ok) { throw "SMOKE TEST FAILED: brain did not answer on 127.0.0.1:8000" }
+
+      - name: Smoke test — orb loads
+        shell: powershell
+        run: |
+          $ok = $false
+          for ($i = 0; $i -lt 30; $i++) {
+            try { $r = Invoke-WebRequest -Uri "http://localhost:3000/" -TimeoutSec 3 -UseBasicParsing; if ($r.StatusCode -eq 200) { $ok = $true; break } } catch { Start-Sleep -Seconds 2 }
+          }
+          if (-not $ok) { throw "SMOKE TEST FAILED: orb did not load on localhost:3000" }
+
+      - name: Smoke test — doctor green
+        shell: powershell
+        run: |
+          .\.venv\Scripts\python.exe -c "import sys; sys.path.insert(0, 'brain'); from doctor import run_doctor; r = run_doctor(); print(r); assert r.get('ok'), 'doctor not green'"
+
+      - name: Upload installer artifact
+        if: github.event_name == 'release'
+        uses: actions/upload-artifact@v4
+        with:
+          name: RamalahSetup-windows
+          path: dist/RamalahSetup-*.exe
+          retention-days: 90

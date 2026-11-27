@@ -1,0 +1,15 @@
+{
+  "name": "perceive_screen",
+  "description_ar": "شوف الشاشة: لقطة + وصف + خريطة عناصر + النافذة الأمامية.",
+  "description_en": "Perceive the screen: screenshot + description + element map + foreground window.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "use_vision": {
+        "type": "boolean",
+        "description": "Use the local vision model when available (default true)."
+      }
+    },
+    "required": []
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "_comment": "Update channel: stable (default) or beta. Switchable from the dashboard. auto_install=false means a new version is downloaded and offered, never applied silently while Karim is working. Ramalah is fully open and free — no license key, no activation. Repo: karimnasser2233/ramalah.",
+  "auto_install": false,
+  "channel": "stable",
+  "current_version": "4.0.0",
+  "owner": "karimnasser2233",
+  "repo": "ramalah"
+}

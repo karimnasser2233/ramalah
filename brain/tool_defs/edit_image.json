@@ -1,0 +1,42 @@
+{
+  "name": "edit_image",
+  "description_ar": "تعديل صورة: تغيير حجم، قص، إزالة خلفية، علامة مائية، تحويل صيغة.",
+  "description_en": "Edit an image: resize, crop, remove background, watermark, convert format.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "Input image path"
+      },
+      "out_path": {
+        "type": "string",
+        "description": "Output image path"
+      },
+      "operation": {
+        "type": "string",
+        "description": "resize | crop | remove_bg | watermark | convert"
+      },
+      "width": {
+        "type": "integer",
+        "description": "Target width (resize)"
+      },
+      "height": {
+        "type": "integer",
+        "description": "Target height (resize)"
+      },
+      "box": {
+        "type": "array",
+        "description": "Crop box [left, top, right, bottom]"
+      },
+      "text": {
+        "type": "string",
+        "description": "Watermark text"
+      },
+      "format": {
+        "type": "string",
+        "description": "Output format (convert)"
+      }
+    }
+  }
+}

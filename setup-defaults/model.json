@@ -1,0 +1,22 @@
+{
+  "fallbacks": [
+    {
+      "model": "openai/gpt-oss-120b",
+      "provider": "groq"
+    },
+    {
+      "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+      "provider": "cloudflare"
+    },
+    {
+      "model": "google/gemma-4-31b-it:free",
+      "provider": "openrouter"
+    },
+    {
+      "model": "qwen2.5:7b",
+      "provider": "ollama"
+    }
+  ],
+  "model": "gemini-3.5-flash-lite",
+  "provider": "gemini"
+}

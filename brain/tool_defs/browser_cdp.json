@@ -1,0 +1,32 @@
+{
+  "name": "browser_cdp",
+  "description_ar": "المتصفح الحقيقي لكريم (Chrome بملفه الشخصي عبر CDP): تبويبات وفتح صفحات.",
+  "description_en": "Karim's real Chrome profile via CDP: connect, list/switch/close tabs, open pages.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "action": {
+        "type": "string",
+        "enum": [
+          "connect",
+          "tabs",
+          "switch",
+          "close",
+          "open"
+        ],
+        "description": "What to do."
+      },
+      "url": {
+        "type": "string",
+        "description": "URL to open (action=open)."
+      },
+      "url_part": {
+        "type": "string",
+        "description": "URL substring to switch to / close."
+      }
+    },
+    "required": [
+      "action"
+    ]
+  }
+}

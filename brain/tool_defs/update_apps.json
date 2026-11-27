@@ -1,0 +1,15 @@
+{
+  "name": "update_apps",
+  "description_ar": "تحديث كل التطبيقات عبر winget (ويندوز) وتقرير ما تغيّر.",
+  "description_en": "Update all winget apps (Windows) and report what changed.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "dry_run": {
+        "type": "boolean",
+        "description": "List available updates without installing."
+      }
+    },
+    "required": []
+  }
+}

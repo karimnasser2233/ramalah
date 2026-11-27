@@ -1,0 +1,351 @@
+[
+  {
+    "description_ar": "الوقت والتاريخ الحالي بتوقيت القاهرة.",
+    "description_en": "Current local time and date (Africa/Cairo).",
+    "name": "get_time",
+    "purpose": "Tell the current time and date",
+    "triggers": [
+      "time",
+      "date",
+      "clock",
+      "what time",
+      "today",
+      "الوقت",
+      "الساعة",
+      "التاريخ",
+      "النهاردة",
+      "كام الساعة"
+    ]
+  },
+  {
+    "description_ar": "حالة الطقس الحالية في القاهرة.",
+    "description_en": "Current weather in Cairo (condition and temperature).",
+    "name": "get_weather",
+    "purpose": "Tell the current weather in Cairo",
+    "triggers": [
+      "weather",
+      "temperature",
+      "rain",
+      "hot",
+      "cold",
+      "الطقس",
+      "الجو",
+      "درجة الحرارة",
+      "الجو عامل ايه"
+    ]
+  },
+  {
+    "description_ar": "نسبة بطارية الهاتف وحالة الشحن.",
+    "description_en": "Phone battery level and charging status via ADB.",
+    "name": "phone_battery",
+    "purpose": "Check the phone battery level and charging state",
+    "triggers": [
+      "battery",
+      "charge",
+      "phone battery",
+      "البطارية",
+      "الشحن",
+      "بطارية التليفون",
+      "التليفون فاضل فيه"
+    ]
+  },
+  {
+    "description_ar": "لقطة شاشة من الهاتف تُحفظ كملف.",
+    "description_en": "Take a screenshot of the phone screen and save it as a file.",
+    "name": "phone_screenshot",
+    "purpose": "Capture what is on the phone screen",
+    "triggers": [
+      "phone screenshot",
+      "screenshot phone",
+      "show phone screen",
+      "سكرين شوت التليفون",
+      "صور شاشة التليفون",
+      "التليفون شاشته ايه"
+    ]
+  },
+  {
+    "description_ar": "قفل شاشة الهاتف.",
+    "description_en": "Lock the phone screen (power key).",
+    "name": "phone_lock",
+    "purpose": "Lock the phone screen",
+    "triggers": [
+      "lock phone",
+      "lock the phone",
+      "اقفل التليفون",
+      "اقفل شاشة التليفون",
+      "قفل التليفون"
+    ]
+  },
+  {
+    "description_ar": "فتح قفل شاشة الهاتف (السحب فقط، بدون كلمة سر).",
+    "description_en": "Wake the phone and dismiss the swipe lock screen (no PIN/pattern bypass).",
+    "name": "phone_unlock",
+    "purpose": "Wake the phone and dismiss the swipe lock",
+    "triggers": [
+      "unlock phone",
+      "wake phone",
+      "افتح التليفون",
+      "صحي التليفون",
+      "شغل شاشة التليفون"
+    ]
+  },
+  {
+    "description_ar": "فتح تطبيق على الهاتف باسم الحزمة.",
+    "description_en": "Open an app on the phone by Android package name.",
+    "name": "phone_open_app",
+    "purpose": "Open an app on the phone",
+    "triggers": [
+      "open app",
+      "open whatsapp",
+      "open telegram",
+      "launch app",
+      "افتح تطبيق",
+      "شغل واتساب",
+      "افتح الواتساب"
+    ]
+  },
+  {
+    "description_ar": "بحث في الويب عن معلومة حديثة.",
+    "description_en": "Search the web for current information (top 5 results).",
+    "name": "web_search",
+    "purpose": "Search the web for current information",
+    "triggers": [
+      "search",
+      "google",
+      "look up",
+      "find out",
+      "what is",
+      "latest news",
+      "ابحث",
+      "دور على",
+      "ايه هو",
+      "اخر اخبار"
+    ]
+  },
+  {
+    "description_ar": "حفظ حقيقة عن كريم في الذاكرة.",
+    "description_en": "Save a fact about Karim to long-term memory.",
+    "name": "remember_fact",
+    "purpose": "Save a fact about Karim to long-term memory",
+    "triggers": [
+      "remember",
+      "save this",
+      "note that",
+      "keep in mind",
+      "افتكر",
+      "احفظ",
+      "سجل ان",
+      "خلي بالك ان"
+    ]
+  },
+  {
+    "description_ar": "استرجاع الحقائق المحفوظة عن كريم.",
+    "description_en": "Recall saved facts about Karim matching a query.",
+    "name": "recall_facts",
+    "purpose": "Recall saved facts about Karim",
+    "triggers": [
+      "what do you know",
+      "what do you remember",
+      "recall",
+      "do you remember",
+      "انت فاكر ايه",
+      "تعرف عني ايه",
+      "فاكر"
+    ]
+  },
+  {
+    "description_ar": "اتصال صادر من هاتف كريم نفسه لرقم معين لسبب معين (يعمل كعملية منفصلة ويرجع فوراً).",
+    "description_en": "Make an outbound phone call from Karim's own phone number via call_out.py (runs detached, returns immediately).",
+    "name": "phone_call",
+    "purpose": "Call someone from Karim's own phone number",
+    "triggers": [
+      "call",
+      "phone call",
+      "dial",
+      "ring",
+      "اتصل",
+      "اتصل ب",
+      "كلم",
+      "اتصل بيه"
+    ]
+  },
+  {
+    "name": "run_command",
+    "description_ar": "تشغيل أمر على اللابتوب وإرجاع نتيجته.",
+    "description_en": "Run any shell command on the laptop and return its output.",
+    "purpose": "Run a shell command on the laptop",
+    "triggers": [
+      "run command",
+      "command line",
+      "terminal",
+      "shell",
+      "cmd",
+      "powershell",
+      "شغل أمر",
+      "اكتب أمر",
+      "نفذ"
+    ]
+  },
+  {
+    "name": "gui_click",
+    "description_ar": "كليك على شاشة اللابتوب بإحداثيات.",
+    "description_en": "Click the laptop screen at coordinates x, y.",
+    "purpose": "Click a point on the laptop screen",
+    "triggers": [
+      "click",
+      "tap",
+      "press the button",
+      "اضغط",
+      "دوس على",
+      "كليك"
+    ]
+  },
+  {
+    "name": "gui_type",
+    "description_ar": "كتابة نص على لوحة مفاتيح اللابتوب.",
+    "description_en": "Type text on the laptop keyboard.",
+    "purpose": "Type text on the laptop keyboard",
+    "triggers": [
+      "type",
+      "write text",
+      "enter text",
+      "اكتب",
+      "اكتب نص"
+    ]
+  },
+  {
+    "name": "gui_hotkey",
+    "description_ar": "اختصار لوحة مفاتيح، مثل ctrl+c.",
+    "description_en": "Press a laptop keyboard shortcut, e.g. ctrl+c.",
+    "purpose": "Press a laptop keyboard shortcut",
+    "triggers": [
+      "shortcut",
+      "hotkey",
+      "ctrl",
+      "copy",
+      "paste",
+      "اختصار",
+      "نسخ",
+      "لصق",
+      "كنترول"
+    ]
+  },
+  {
+    "name": "gui_screenshot",
+    "description_ar": "لقطة شاشة اللابتوب (يرجع مسار الصورة فقط).",
+    "description_en": "Take a screenshot of the laptop screen. Returns only the file path.",
+    "purpose": "Capture what is on the laptop screen",
+    "triggers": [
+      "laptop screenshot",
+      "screenshot",
+      "show screen",
+      "what is on screen",
+      "سكرين شوت",
+      "صور الشاشة",
+      "ايه اللي على الشاشة"
+    ]
+  },
+  {
+    "name": "open_program",
+    "description_ar": "تشغيل أي برنامج على اللابتوب بالاسم أو المسار.",
+    "description_en": "Run any program on the laptop by name or path.",
+    "purpose": "Open a program on the laptop",
+    "triggers": [
+      "open program",
+      "open notepad",
+      "open chrome",
+      "start app",
+      "افتح برنامج",
+      "شغل برنامج",
+      "افتح النوت"
+    ]
+  },
+  {
+    "name": "phone_shell",
+    "description_ar": "تنفيذ أمر adb shell على الهاتف.",
+    "description_en": "Run any adb shell command on the phone and return its output.",
+    "purpose": "Run an adb shell command on the phone",
+    "triggers": [
+      "adb",
+      "phone shell",
+      "phone command",
+      "امر تليفون",
+      "adb shell"
+    ]
+  },
+  {
+    "name": "phone_sms",
+    "description_ar": "قراءة آخر رسائل SMS (قراءة فقط).",
+    "description_en": "Read the latest SMS messages on the phone (read-only).",
+    "purpose": "Read the latest SMS messages on the phone",
+    "triggers": [
+      "sms",
+      "text messages",
+      "messages",
+      "رسايل",
+      "رسائل",
+      "الرسايل"
+    ]
+  },
+  {
+    "name": "phone_notifications",
+    "description_ar": "قراءة آخر إشعارات الهاتف (قراءة فقط).",
+    "description_en": "Read the latest phone notifications (read-only).",
+    "purpose": "Read the latest phone notifications",
+    "triggers": [
+      "notifications",
+      "alerts",
+      "الاشعارات",
+      "الإشعارات",
+      "النوتيفيكيشن"
+    ]
+  },
+  {
+    "name": "read_file",
+    "description_ar": "قراءة ملف نصي داخل مجلد jarvis.",
+    "description_en": "Read a text file inside the jarvis folder.",
+    "purpose": "Read a text file inside the jarvis folder",
+    "triggers": [
+      "read file",
+      "open file",
+      "show file",
+      "cat file",
+      "اقرا ملف",
+      "افتح ملف",
+      "اعرض الملف"
+    ]
+  },
+  {
+    "name": "write_file",
+    "description_ar": "كتابة ملف نصي داخل مجلد jarvis.",
+    "description_en": "Write a text file inside the jarvis folder.",
+    "purpose": "Write or create a text file inside the jarvis folder",
+    "triggers": [
+      "write file",
+      "create file",
+      "save file",
+      "make file",
+      "اكتب ملف",
+      "اعمل ملف",
+      "احفظ ملف"
+    ]
+  },
+  {
+    "name": "delegate_to",
+    "description_ar": "تفويض مهمة لوكيل من فريق رمالة.",
+    "description_en": "Hand a task to a Ramalah team specialist agent.",
+    "purpose": "Delegate a task to a Ramalah team specialist agent",
+    "triggers": [
+      "delegate",
+      "ask sherif",
+      "ask mazen",
+      "ask momen",
+      "ask ahmed",
+      "team",
+      "فوض",
+      "اسأل شريف",
+      "اسأل مازن",
+      "الفريق"
+    ]
+  }
+]

@@ -1,0 +1,6 @@
+# Optional dependency for the Zaky MCP server (item 186).
+# The server works WITHOUT this package (built-in stdlib stdio
+# JSON-RPC fallback). Install only for the official SDK transports
+# (FastMCP stdio / streamable HTTP) and for clients that require them.
+# Free, MIT licence.
+mcp>=1.0

@@ -1,0 +1,76 @@
+# Ramalah — Brain: Hermes Agent configuration for Karim Nasser
+# ======================================================================
+# INSTALL: copy this file to  %LOCALAPPDATA%\hermes\config.yaml
+#          (the Hermes home on a native Windows install).
+#          PowerShell: Copy-Item config\config.yaml "$env:LOCALAPPDATA\hermes\config.yaml"
+#
+# KEYS: this file contains NO secrets. API keys and tokens live ONLY in
+#       %LOCALAPPDATA%\hermes\.env (see .env.example). The ${...}
+#       references below are read from that .env file at run time.
+#
+# MODEL -- TESTED LIVE 2026-11-26 with Karim's own API key:
+#   * The key itself is VALID (models list returns 200).
+#   * gemini-3.8-flash (was primary) returns 503 "high demand" right
+#     now -- that is the "retrying API call" error the Telegram bot hit.
+#     It is temporary; switch back to it later if you want.
+#   * DEFAULT NOW: gemini-3.5-flash-lite -- tested live, replies fine,
+#     free tier, lightweight and fast. Good for a chat agent.
+#   * Also tested working: gemini-flash-lite-latest (alias, replies fine).
+#   * gemini-2.5-flash is RETIRED for new users (404 "no longer
+#     available") -- do NOT use it. gemini-2.0-flash retired June 2026.
+#   * gemini-3.5-flash also 503 right now (same overload as 3.8).
+#   * Other models on this key (untested, free tier): gemini-3.6-flash,
+#     gemini-3.7-flash, gemini-3.1-flash-lite, gemini-3-flash-preview,
+#     gemini-3.1-pro-preview. Switch with `hermes model` or by editing
+#     `default` below. Never enable billing to "fix" quota.
+#   * Use the native model ID exactly as written -- NO "google/" prefix.
+#     Hermes' native `gemini` provider uses the Google AI Studio API
+#     (base_url below), not the OpenAI-compatible endpoint.
+#
+# --- Model: Gemini free tier via Google AI Studio -------------------------
+model:
+  default: gemini-3.5-flash-lite
+  provider: gemini
+  base_url: https://generativelanguage.googleapis.com/v1beta
+  # To switch back when the overload clears, use one of these instead:
+  # default: gemini-3.8-flash
+  # default: gemini-flash-lite-latest
+
+# --- Network: force IPv4 --------------------------------------------------
+# Doctor 26 Nov 2026: dead IPv6 route — every IPv6-first connect stalls
+# before IPv4 answers. `hermes doctor --fix` did NOT apply this, so it
+# is set here by hand. Restart the gateway after changing it.
+network:
+  force_ipv4: true
+
+# --- Messaging gateway: Telegram ------------------------------------------
+# The bot token comes from .env (TELEGRAM_BOT_TOKEN). Only Karim's
+# Telegram user ID (TELEGRAM_ALLOWED_USER_ID, from @userinfobot) may
+# use the bot. Set it in .env BEFORE starting the gateway.
+gateways:
+  telegram:
+    enabled: true
+    token: ${TELEGRAM_BOT_TOKEN}
+    allowed_users:
+      - ${TELEGRAM_ALLOWED_USER_ID}
+
+# --- Memory: on, local, persistent -----------------------------------------
+# Hermes keeps long-term memory in its home directory on the laptop.
+# Starter memory files live in memory/ (MEMORY.md, USER.md, SOUL.md) —
+# copy them into the Hermes memory location (see README.md) after install.
+# Hermes also builds memory itself from conversations (its learning loop).
+memory:
+  enabled: true
+  # Keep memory on this laptop only; nothing is uploaded anywhere.
+  storage_path: ${HERMES_HOME}/memory
+
+# --- Skills -----------------------------------------------------------------
+# Starter skills live in skills/ next to this config. Copy the folder to
+# the Hermes skills directory (see README.md) so Hermes loads them.
+# phone-call    -> hands off to calls/call_agent.py --live (Phone Link +
+#                  VB-Cable; brain via RAMALAH_BRAIN_MODULE, mock fallback).
+# phone-control -> hands off to phone-control/zaky_phones.py (ADB).
+# browser-automation -> hands off to browser-automation/zaky_browser.py.
+skills:
+  directory: ${HERMES_HOME}/skills
+  auto_load: true

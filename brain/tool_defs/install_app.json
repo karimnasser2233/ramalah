@@ -1,0 +1,21 @@
+{
+  "name": "install_app",
+  "description_ar": "تثبيت تطبيق من مصدر رسمي عبر winget فقط (ويندوز).",
+  "description_en": "Install an app from official sources via winget only (Windows).",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "app": {
+        "type": "string",
+        "description": "Winget id (e.g. VideoLAN.VLC) or app name."
+      },
+      "dry_run": {
+        "type": "boolean",
+        "description": "Show the winget command without running it."
+      }
+    },
+    "required": [
+      "app"
+    ]
+  }
+}

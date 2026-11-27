@@ -1,0 +1,18 @@
+{
+  "name": "calendar_prep",
+  "description_ar": "بطاقة تحضير لاجتماع قادم من تقويم جوجل (من، متى، عن ماذا).",
+  "description_en": "Meeting-prep card for an upcoming Google Calendar event (who, when, about).",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "days": {
+        "type": "integer",
+        "description": "Days ahead to look (default 1)"
+      },
+      "index": {
+        "type": "integer",
+        "description": "Which upcoming event (0 = next)"
+      }
+    }
+  }
+}

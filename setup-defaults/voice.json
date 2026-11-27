@@ -1,0 +1,78 @@
+{
+  "ar": "ar_JO-kareem-medium",
+  "echo_gate": {
+    "enabled": true
+  },
+  "en": "en_US-lessac-medium",
+  "engine": "piper",
+  "mute": {
+    "flag_file": ".muted",
+    "hotkey": "ctrl+alt+m"
+  },
+  "pipecat": {
+    "enabled": false,
+    "llm_url": "http://127.0.0.1:8000",
+    "stt": "faster-whisper",
+    "transport": "local",
+    "tts": "voicebox"
+  },
+  "push_to_talk": {
+    "enabled": false,
+    "flag_file": ".ptt",
+    "key": "ctrl+alt+space"
+  },
+  "quiet_hours": {
+    "enabled": true,
+    "end": "07:00",
+    "start": "22:00"
+  },
+  "sherpa": {
+    "enabled": true,
+    "models_dir": "sherpa-models",
+    "speaker_model": "3dspeaker_speech_eres2net_base_sv_zh-cn_3dspeaker_16k.onnx",
+    "stt_language": "ar",
+    "tts_model": ""
+  },
+  "speaker_id": {
+    "backend": "auto",
+    "enabled": true,
+    "enforce": false,
+    "enrollment": "speaker_karim.json",
+    "threshold": 0.7
+  },
+  "timeout_s": 30,
+  "vad": {
+    "method": "auto",
+    "min_speech_s": 0.8,
+    "silero": {
+      "enabled": true,
+      "threshold": 0.5
+    },
+    "threshold": 0.65
+  },
+  "voicebox": {
+    "base_url": "http://127.0.0.1:17493",
+    "client_id": "ramalah",
+    "enabled": true,
+    "engine_ar": "chatterbox-multilingual",
+    "engine_en": "kokoro",
+    "profile": "Karim"
+  },
+  "volume": 1.0,
+  "wake_word": {
+    "enabled": true,
+    "method": "auto",
+    "model": "wakewords/ya-zaky.onnx",
+    "phrases": [
+      "يا رمالة",
+      "رمالة",
+      "ramalah",
+      "hey ramalah",
+      "يا ذكي",
+      "يا زكي",
+      "zaky",
+      "hey zaky"
+    ],
+    "threshold": 0.5
+  }
+}

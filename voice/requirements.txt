@@ -1,0 +1,47 @@
+# faster-whisper: local speech-to-text (CTranslate2, CPU). No cloud, no key.
+faster-whisper>=1.0.0
+# Piper: local neural TTS (ONNX). Bundles espeak-ng data; no cloud, no key.
+piper-tts>=1.2.0
+# Microphone capture + playback (Windows wheel bundles PortAudio;
+# Linux needs system libportaudio2 — see README).
+sounddevice>=0.4.6
+# Audio arrays (faster-whisper / sounddevice dependency).
+numpy>=1.26
+
+# --- v3 voice package (27 Nov 2026): ALL OPTIONAL, install only what you use.
+# Every module degrades gracefully when its package is missing — nothing here
+# is required for the loop to run (Piper + faster-whisper above are the core).
+# Wake word, fast path (else whisper-window fallback, no install needed):
+# openwakeword>=0.6.0
+# Stricter VAD (else energy-based VAD, no install needed):
+# torch>=2.0  — Silero VAD loads via torch.hub; CPU-only wheel is enough
+# Speaker identification (else stdlib spectral fallback, no install needed):
+# resemblyzer>=0.1.4
+# Push-to-talk key + mute hotkey (else the orb flag files .ptt / .muted):
+# pynput>=1.7.6
+# Zaky's own voice — Coqui XTTS-v2 cloning (else Piper; ~1.8 GB model
+# downloads on FIRST use, laptop only, never automatically):
+# TTS>=0.22.0
+
+# --- Batch C2 (27 Nov 2026): GitHub-scan voice items 164/165/167/169/171.
+# ALL OPTIONAL, laptop-only installs. Every module degrades gracefully
+# when its package is missing — nothing here is required for the loop
+# to run (Piper + faster-whisper above are the core).
+# 164 openWakeWord — real wake-word model "يا ذكي" (else whisper-window):
+# openwakeword>=0.6.0
+# 165 Silero VAD — real 30 ms speech boundaries (else energy VAD):
+# torch>=2.0 --index-url https://download.pytorch.org/whl/cpu
+#   (CPU-only wheel; Silero itself loads via torch.hub, ~1 MB model)
+# 169 sherpa-onnx — speaker ID + fully offline STT/TTS/VAD fallback:
+# sherpa-onnx>=1.12
+#   (models come from the sherpa-onnx GitHub releases page, into
+#   voice/sherpa-models/ — never downloaded automatically)
+# 167 Voicebox — cloned voice via local sidecar (NOT a pip package:
+#   install the Voicebox desktop app on the laptop; Zaky calls its
+#   REST API at http://127.0.0.1:17493). Kokoro engine, if used
+#   directly: pip install kokoro  (model hexgrad/Kokoro-82M on
+#   Hugging Face — the GitHub repo hexgrad/Kokoro-82M is 404, never
+#   use that URL. Do NOT use the 404 Podchat repo either.)
+# 171 Pipecat — full-duplex pipeline replacing the hand-rolled loop
+#   (kept as fallback until verified on real Windows):
+# pipecat-ai[silero]>=0.0.47

@@ -1,0 +1,17 @@
+{
+  "name": "Zaky — Karim's Assistant",
+  "short_name": "Zaky",
+  "description": "Phone companion for Zaky: voice + orb, talks to the laptop over the same Wi-Fi.",
+  "start_url": "/pwa",
+  "scope": "/pwa",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#050b12",
+  "theme_color": "#00d4ff",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    { "src": "/pwa-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/pwa-icon.svg", "sizes": "512x512", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}

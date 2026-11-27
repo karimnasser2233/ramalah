@@ -1,0 +1,14 @@
+{
+  "name": "business_ask",
+  "description_ar": "سؤال عن أعمال كريم (وحدات Easy Solution / طلبات Easy Fashion) من البيانات المحلية فقط.",
+  "description_en": "Ask about Karim's businesses (Easy Solution units / Easy Fashion orders) from local data only.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "question": {
+        "type": "string",
+        "description": "Business question in Arabic or English"
+      }
+    }
+  }
+}

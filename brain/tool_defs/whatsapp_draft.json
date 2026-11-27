@@ -1,0 +1,22 @@
+{
+  "name": "whatsapp_draft",
+  "description_ar": "مسودة رد واتساب بيزنس (مسودة فقط — كريم يوافق أولاً).",
+  "description_en": "Draft a WhatsApp Business reply (draft only — Karim approves first).",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "sender": {
+        "type": "string",
+        "description": "Customer phone number"
+      },
+      "incoming_text": {
+        "type": "string",
+        "description": "Incoming message text"
+      },
+      "draft_text": {
+        "type": "string",
+        "description": "Drafted reply text"
+      }
+    }
+  }
+}

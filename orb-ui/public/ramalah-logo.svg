@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>Ramalah — رمالة</title>
+  <defs>
+    <radialGradient id="sun" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#ffe9ad"/>
+      <stop offset="45%" stop-color="#e3a93e"/>
+      <stop offset="100%" stop-color="#b4711f"/>
+    </radialGradient>
+    <linearGradient id="dune1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e3a93e"/>
+      <stop offset="100%" stop-color="#8a5a17"/>
+    </linearGradient>
+    <linearGradient id="dune2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c98f2e"/>
+      <stop offset="100%" stop-color="#5e3d0e"/>
+    </linearGradient>
+  </defs>
+  <!-- Ramalah (رمالة): a sand dune at sunset — the orb sun over warm dunes. -->
+  <rect width="256" height="256" rx="56" fill="#1a1409"/>
+  <circle cx="128" cy="106" r="58" fill="url(#sun)"/>
+  <circle cx="128" cy="106" r="20" fill="#fff7e0" opacity="0.95"/>
+  <path d="M0 168 Q64 138 128 164 T256 158 V256 H0 Z" fill="url(#dune1)"/>
+  <path d="M0 196 Q80 168 160 192 T256 188 V256 H0 Z" fill="url(#dune2)"/>
+</svg>

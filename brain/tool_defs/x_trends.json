@@ -1,0 +1,14 @@
+{
+  "name": "x_trends",
+  "description_ar": "ترندات ومواضيع X (تويتر) عبر البحث المجاني — بدون X API المدفوع.",
+  "description_en": "X (Twitter) trends/topics via free web search — no paid X API.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "query": {
+        "type": "string",
+        "description": "Topic or 'daily' for the daily brief"
+      }
+    }
+  }
+}

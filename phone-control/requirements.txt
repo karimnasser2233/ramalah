@@ -1,0 +1,4 @@
+adb-shell>=0.4.4
+pure-python-adb>=0.3.0.dev0
+pillow>=10.0.0
+pytest>=8.0.0

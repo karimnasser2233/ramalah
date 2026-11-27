@@ -1,0 +1,32 @@
+{
+  "name": "control_loop",
+  "description_ar": "تشغيل مهمة تحكم كاملة بحلقة واحدة: شوف، خطط، نفّذ، تأكد، صحّح.",
+  "description_en": "Run a whole control task through the observe-plan-act-verify-recover loop.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "goal": {
+        "type": "string",
+        "description": "Goal in plain words."
+      },
+      "site": {
+        "type": "string",
+        "description": "Site/app the task runs on."
+      },
+      "steps": {
+        "type": "array",
+        "description": "Steps: [{name, tool, target, expected, destructive}]",
+        "items": {
+          "type": "object"
+        }
+      },
+      "dry_run": {
+        "type": "boolean",
+        "description": "Plan + log only, move no real mouse."
+      }
+    },
+    "required": [
+      "goal"
+    ]
+  }
+}

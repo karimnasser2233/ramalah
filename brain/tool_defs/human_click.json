@@ -1,0 +1,33 @@
+{
+  "name": "human_click",
+  "description_ar": "كليك بشري: مسار منحني، توقف قبل الضغطة، وتصحيح للأهداف الصغيرة.",
+  "description_en": "Human click: curved path, hover-pause, overshoot-and-correct for small targets.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "x": {
+        "type": "integer",
+        "description": "Screen x."
+      },
+      "y": {
+        "type": "integer",
+        "description": "Screen y."
+      },
+      "target_width": {
+        "type": "number",
+        "description": "Target size in px (Fitts timing + overshoot)."
+      },
+      "double_click": {
+        "type": "boolean",
+        "description": "Double-click instead of a single click."
+      },
+      "dry_run": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "x",
+      "y"
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "name": "pdf_tools",
+  "description_ar": "أدوات PDF: دمج، تقسيم، استخراج نص، إنشاء PDF نصي.",
+  "description_en": "PDF tools: merge, split, extract text, create a text PDF.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "operation": {
+        "type": "string",
+        "description": "merge | split | extract | info | make"
+      },
+      "paths": {
+        "type": "array",
+        "description": "Input PDF paths (merge)"
+      },
+      "path": {
+        "type": "string",
+        "description": "Input PDF path (split/extract/info)"
+      },
+      "out_path": {
+        "type": "string",
+        "description": "Output path"
+      },
+      "out_dir": {
+        "type": "string",
+        "description": "Output dir (split)"
+      },
+      "title": {
+        "type": "string",
+        "description": "Title (make)"
+      },
+      "lines": {
+        "type": "array",
+        "description": "Text lines (make)"
+      }
+    }
+  }
+}

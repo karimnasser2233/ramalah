@@ -1,0 +1,59 @@
+# Ramalah — files that must NEVER be committed to the public repo.
+# Karim's own data, keys and live state stay on his machine only.
+# The installer seeds fresh copies from setup-defaults/ on first run.
+
+# Secrets — never commit
+.env
+*.env
+**/.env
+**/backup-passphrase.dpapi
+license/public_key.pem
+license/*.key
+license/*.pem
+*.pem
+*.key
+
+# Live user state (runtime files; seeded only-if-missing by the installer)
+brain/memory.json
+brain/history.json
+brain/lessons.json
+brain/tasks.json
+brain/approvals.jsonl
+brain/selfdev_freeze.json
+brain/freeze_log.jsonl
+brain/usage.json
+brain/supervisor.json
+brain/heartbeats/
+brain/action_feed.jsonl
+brain/brief_notes.md
+brain/changes.md
+brain/pairing*.json
+brain/satellites.json
+calls/messages.json
+calls/receptionist-state.json
+versions/manifest.json
+versions/v*/
+control/actions.log
+control/undo_journal.jsonl
+voice/.muted
+routines/brief_archive/
+routines/brief_delivery.log
+routines/brief_failed.txt
+
+# Build outputs / environments
+__pycache__/
+*.pyc
+.venv/
+venv/
+node_modules/
+.next/
+dist/
+build/
+
+# Local test artefacts
+calls/logs/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db

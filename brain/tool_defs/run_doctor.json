@@ -1,0 +1,1 @@
+{"description_ar":"فحص صحة رمالة (الدكتور): فحص أول تشغيل وبعد كل تحديث — سطر عربي لكل فحص مع إصلاح لكل مشكلة حمراء.","description_en":"Ramalah health check (the doctor): first-run and after-update check — one Arabic line per check with a fix per red item.","name":"run_doctor","parameters":{"properties":{},"required":[],"type":"object"}}

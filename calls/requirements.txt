@@ -1,0 +1,9 @@
+# Zaky calls — dependencies
+# Shared with the voice component (do NOT install a second Whisper/Piper).
+# All four are already installed by voice/requirements.txt:
+faster-whisper>=1.0.0
+piper-tts>=1.2.0
+sounddevice>=0.4.6
+numpy>=1.26
+# Optional, only for the Twilio fallback (NOT installed by default):
+# twilio

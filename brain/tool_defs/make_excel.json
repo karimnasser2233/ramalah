@@ -1,0 +1,30 @@
+{
+  "name": "make_excel",
+  "description_ar": "إنشاء ملف Excel منسق (.xlsx) بعناوين وصفوف ومعادلات.",
+  "description_en": "Create a formatted .xlsx spreadsheet with headers, rows and formulas.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "Output .xlsx path"
+      },
+      "title": {
+        "type": "string",
+        "description": "Sheet title"
+      },
+      "headers": {
+        "type": "array",
+        "description": "Column headers"
+      },
+      "rows": {
+        "type": "array",
+        "description": "Data rows (list of lists)"
+      },
+      "formulas": {
+        "type": "object",
+        "description": "Cell -> formula map"
+      }
+    }
+  }
+}

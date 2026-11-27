@@ -1,0 +1,1 @@
+{"description_ar":"TODO: وصف عربي قصير للأداة — ماذا تفعل.","description_en":"TODO: short English description of what the tool does.","name":"{{NAME}}","parameters":{"properties":{},"required":[],"type":"object"}}

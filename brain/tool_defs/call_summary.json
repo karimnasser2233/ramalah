@@ -1,0 +1,18 @@
+{
+  "name": "call_summary",
+  "description_ar": "تلخيص مكالمة واستخراج المهام منها إلى قائمة المهام.",
+  "description_en": "Summarise a call transcript and extract action items into the task queue.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "transcript": {
+        "type": "string",
+        "description": "Call transcript text"
+      },
+      "caller_number": {
+        "type": "string",
+        "description": "Caller phone number"
+      }
+    }
+  }
+}

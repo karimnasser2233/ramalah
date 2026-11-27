@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ramalah — رمالة | مساعدك الشخصي المجاني</title>
+<meta name="description" content="Ramalah — رمالة: a free, local-first Jarvis-style personal assistant for Windows 10/11. No subscriptions, no payment card, no license key.">
+<link rel="icon" href="logo.svg">
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;max-width:760px;margin:0 auto;padding:24px;line-height:1.7;color:#111}
+header{text-align:center}
+h1{font-size:2.2em;margin:.2em 0}
+.btn{display:inline-block;background:#2563eb;color:#fff;padding:12px 28px;border-radius:8px;text-decoration:none;font-weight:700;margin:8px}
+.btn.secondary{background:#e5e7eb;color:#111}
+.note{background:#fef3c7;padding:12px;border-radius:8px}
+ul{padding-inline-start:20px}
+footer{margin-top:32px;font-size:.9em;color:#555;text-align:center}
+</style>
+</head>
+<body>
+<header>
+<img src="logo.svg" alt="Ramalah orb" width="96" height="96">
+<h1>Ramalah — رمالة</h1>
+<p><strong>Your free personal assistant for Windows — مساعدك الشخصي المجاني</strong></p>
+<p>Voice, phone control, calls, files, Excel &amp; Word, self-repair — all local-first, all free. No subscriptions, no payment card, ever.</p>
+</header>
+
+<p style="text-align:center">
+<a class="btn" href="https://github.com/karimnasser2233/ramalah/releases/latest">Download RamalahSetup.exe — حمّل البرنامج</a>
+<a class="btn secondary" href="https://github.com/karimnasser2233/ramalah/releases/latest">Portable ZIP</a>
+<a class="btn secondary" href="https://github.com/karimnasser2233/ramalah/releases/latest/download/manual-ar.html">دليل المستخدم الكامل (عربي) — User manual</a>
+</p>
+<p class="note"><strong>First release is unsigned:</strong> Windows SmartScreen will warn — click “More info → Run anyway”. Signed builds (free, via SignPath) come from the second release. الإصدار الأول غير موقّع — اضغط “More info → Run anyway”.</p>
+
+<h2>What you get — ماذا تحصل عليه</h2>
+<ul>
+<li>Standalone window — its own app window, not a browser tab (VR opens in the browser with one click + QR code for the Quest).</li>
+<li>Voice in Arabic — speak, Ramalah answers; wake word “يا رمالة”.</li>
+<li>Phone control, calls, Telegram, Gmail, Facebook Page replies (Pro).</li>
+<li>Excel, Word, PDF and image work by voice.</li>
+<li>Self-repair with snapshots &amp; rollback — a bad update never strands you.</li>
+<li>Free core forever; Pro unlocks Facebook replies, email gateway and multi-device with an offline license key.</li>
+</ul>
+
+<h2>System requirements — المتطلبات</h2>
+<ul>
+<li>Windows 10/11, 64-bit, 4 GB RAM, ~500 MB disk (after first-run model downloads).</li>
+<li>Your own free API keys (Gemini + Groq) — the first-run wizard walks you through creating them. No key is shipped in the installer.</li>
+</ul>
+
+<h2>Version history — الإصدارات</h2>
+<p>See <a href="https://github.com/karimnasser2233/ramalah/releases">GitHub Releases</a> for the full history and changelog of every version.</p>
+
+<footer>
+<p>Ramalah is free and open source. No tracking, no ads, no accounts, no license key. · <a href="https://github.com/karimnasser2233/ramalah">Source code on GitHub</a></p>
+<p>Repo: <code>karimnasser2233/ramalah</code></p>
+</footer>
+<script src="chat-widget.js"></script>
+<script>
+  // Chat endpoint: the orb's /api/chat when reachable, else the free
+  // relay (item 155) when it exists. When unreachable the widget says
+  // so plainly and works in lead-capture mode — it never fakes live chat.
+  window.RAMALAH_WIDGET = { endpoint: '', leadsEndpoint: '/api/leads', whatsapp: '201067608900' };
+</script>
+</body>
+</html>

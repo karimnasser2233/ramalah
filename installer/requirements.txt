@@ -1,0 +1,11 @@
+# Zaky installer dependencies — all FREE, no paid packages.
+# Pinned versions (27 Nov 2026). Install on the Windows build machine:
+#   .venv\Scripts\python.exe -m pip install -r installer/requirements.txt
+pywebview==5.1
+pystray==0.19.5
+Pillow==11.0.0
+cryptography==44.0.0
+segno==1.6.2
+plyer==2.1.0
+pynput==1.7.7
+pyinstaller==6.11.1

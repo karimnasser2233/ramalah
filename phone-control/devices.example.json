@@ -1,0 +1,22 @@
+{
+  "devices": [
+    {
+      "model": "Nothing Phone (1)",
+      "name": "phone1",
+      "notes": "Karim's main phone. Get the serial from: adb devices",
+      "serial": "REPLACE_WITH_REAL_SERIAL_PHONE1"
+    },
+    {
+      "model": "",
+      "name": "phone2",
+      "notes": "Second phone (future, Luke-style desk setup). Leave out until added.",
+      "serial": "REPLACE_WITH_REAL_SERIAL_PHONE2"
+    },
+    {
+      "model": "",
+      "name": "phone3",
+      "notes": "Third phone (future). Leave out until added.",
+      "serial": "REPLACE_WITH_REAL_SERIAL_PHONE3"
+    }
+  ]
+}

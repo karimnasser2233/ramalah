@@ -1,0 +1,7 @@
+# Never commit real secrets. .env.example (placeholders only) is safe to keep.
+.env
+*.env
+!.env.example
+
+# Hermes runtime data (logs, sessions, local memory) — laptop-only.
+*.log

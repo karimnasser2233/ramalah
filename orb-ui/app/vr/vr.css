@@ -1,0 +1,207 @@
+/* Zaky VR Room — page-scoped overlay styles.
+   Dark JARVIS-lab look: near-black background, cyan glow, orange accents.
+   Imported ONLY by app/vr/page.js. Big touch targets for headset use. */
+
+.vr-page {
+  position: fixed;
+  inset: 0;
+  background: #04070c;
+  color: #d9f4ff;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  overflow: hidden;
+}
+
+.vr-canvas-wrap {
+  position: absolute;
+  inset: 0;
+}
+
+.vr-canvas-wrap canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+
+.vr-canvas-wrap canvas:active {
+  cursor: grabbing;
+}
+
+.vr-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px calc(12px + env(safe-area-inset-bottom));
+  background: linear-gradient(to top, rgba(2, 6, 12, 0.92) 0%, rgba(2, 6, 12, 0.55) 70%, transparent 100%);
+  pointer-events: none;
+}
+
+.vr-overlay > * {
+  pointer-events: auto;
+}
+
+.vr-topbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  background: linear-gradient(to bottom, rgba(2, 6, 12, 0.9), transparent);
+  pointer-events: none;
+}
+
+.vr-topbar > * {
+  pointer-events: auto;
+}
+
+.vr-title {
+  margin: 0;
+  font-size: 20px;
+  letter-spacing: 0.18em;
+  color: #00d4ff;
+  text-shadow: 0 0 14px rgba(0, 212, 255, 0.7);
+}
+
+.vr-title small {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  color: #ff9a3c;
+  text-shadow: 0 0 10px rgba(255, 154, 60, 0.6);
+}
+
+.vr-back-link {
+  color: #9fd8ef;
+  text-decoration: none;
+  font-size: 14px;
+  padding: 10px 12px;
+  border: 1px solid rgba(0, 212, 255, 0.4);
+  border-radius: 10px;
+  background: rgba(0, 212, 255, 0.08);
+}
+
+.vr-status-line {
+  font-size: 13px;
+  color: #9fd8ef;
+  text-align: center;
+  text-shadow: 0 1px 2px #000;
+}
+
+.vr-status-line .ok {
+  color: #3dff9e;
+}
+
+.vr-status-line .bad {
+  color: #ff6b5e;
+}
+
+.vr-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.vr-btn {
+  min-height: 52px;
+  min-width: 52px;
+  padding: 12px 20px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #04121a;
+  background: #00d4ff;
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 0 18px rgba(0, 212, 255, 0.55);
+  cursor: pointer;
+}
+
+.vr-btn:disabled {
+  opacity: 0.45;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.vr-btn.orange {
+  background: #ff9a3c;
+  color: #1a0d00;
+  box-shadow: 0 0 18px rgba(255, 154, 60, 0.55);
+}
+
+.vr-btn.ghost {
+  background: rgba(0, 212, 255, 0.1);
+  color: #d9f4ff;
+  border: 1px solid rgba(0, 212, 255, 0.5);
+  box-shadow: none;
+}
+
+.vr-btn.muted-on {
+  background: #ff6b5e;
+  color: #fff;
+  box-shadow: 0 0 14px rgba(255, 107, 94, 0.5);
+}
+
+.vr-chat-row {
+  display: flex;
+  gap: 10px;
+  max-width: 720px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.vr-chat-input {
+  flex: 1;
+  min-height: 52px;
+  padding: 12px 14px;
+  font-size: 16px;
+  color: #eaf8ff;
+  background: rgba(4, 12, 20, 0.9);
+  border: 1px solid rgba(0, 212, 255, 0.5);
+  border-radius: 12px;
+  outline: none;
+}
+
+.vr-chat-input:focus {
+  border-color: #00d4ff;
+  box-shadow: 0 0 12px rgba(0, 212, 255, 0.4);
+}
+
+.vr-hint {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #7fb6c9;
+  text-align: center;
+}
+
+.vr-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  color: #00d4ff;
+  background: #04070c;
+  text-shadow: 0 0 12px rgba(0, 212, 255, 0.6);
+}
+
+@media (max-width: 560px) {
+  .vr-title {
+    font-size: 16px;
+  }
+
+  .vr-btn {
+    padding: 12px 14px;
+    font-size: 15px;
+  }
+}

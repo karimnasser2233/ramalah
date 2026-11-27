@@ -1,0 +1,22 @@
+{
+  "name": "facebook_draft_reply",
+  "description_ar": "مسودة رد على تعليق فيسبوك من ملف المعرفة (مسودة فقط — كريم يوافق أولاً).",
+  "description_en": "Draft a Facebook Page comment reply from the local knowledge file (draft only).",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "comment_id": {
+        "type": "string",
+        "description": "Facebook comment id"
+      },
+      "comment_text": {
+        "type": "string",
+        "description": "Comment text to reply to"
+      },
+      "page_id": {
+        "type": "string",
+        "description": "Page id (default: configured page)"
+      }
+    }
+  }
+}
