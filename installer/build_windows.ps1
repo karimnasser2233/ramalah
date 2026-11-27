@@ -15,6 +15,8 @@ if (-not (Test-Path "$Root\.venv\Scripts\python.exe")) {
 }
 & "$Root\.venv\Scripts\python.exe" -m pip install --upgrade pip
 & "$Root\.venv\Scripts\python.exe" -m pip install -r "$Root\installer\requirements.txt"
+if ($LASTEXITCODE -ne 0) { throw "pip install failed (exit $LASTEXITCODE) - check installer/requirements.txt pins." }
+if (-not (Test-Path "$Root\.venv\Scripts\pyinstaller.exe")) { throw "pyinstaller.exe missing after pip install - requirements.txt did not install fully." }
 Write-Host "[2/7] OK - venv + free dependencies installed."
 
 Write-Host "[3/7] Building the orb UI (Next.js production build)..."
