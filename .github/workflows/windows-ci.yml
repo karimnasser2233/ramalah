@@ -64,6 +64,10 @@ jobs:
 
       - name: Smoke test — doctor green
         shell: powershell
+        env:
+          # doctor results contain Arabic (e.g. رمالة); the runner console
+          # defaults to cp1252, which crashes print() with UnicodeEncodeError.
+          PYTHONIOENCODING: utf-8
         run: |
           .\.venv\Scripts\python.exe -c "import sys; sys.path.insert(0, 'brain'); from doctor import run_doctor; r = run_doctor(); print(r); assert r.get('ok'), 'doctor not green'"
 
