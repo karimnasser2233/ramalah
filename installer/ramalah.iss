@@ -51,7 +51,7 @@ Name: "scheduled"; Description: "Register scheduled tasks (Morning Brief 06:00, 
 ; The frozen Python app + bundled Node + orb UI, produced by
 ; PyInstaller (ramalah.spec) and `npm run build` - see build_windows.ps1.
 Source: "..\dist\Ramalah\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
-Source: "..\updater\config.json"; DestDir: "{app}\updater"; Flags: ignoreversion onlybelowversion
+Source: "..\updater\config.json"; DestDir: "{app}\updater"; Flags: ignoreversion
 ; .env, memory.json, history.json, calls/messages.json are NEVER shipped:
 ; they are created only-if-missing on first run (see [Run] below).
 
